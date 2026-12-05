@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17112d">
+<title>FOODY SPOT</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+        },
+        colors: {
+          cream: '#faf8f5',
+          plum: {
+            50: '#f5f2ff',
+            100: '#ece5ff',
+            200: '#d8caff',
+            300: '#bca4ff',
+            600: '#6c42d8',
+            700: '#5b32c4',
+            800: '#39216b',
+            900: '#17112d',
+          },
+          saffron: {
+            400: '#ffbd59',
+            500: '#ff8c42',
+          }
+        }
+      }
+    }
+  };
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background-color: #faf8f5;
+    color: #1e1930;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .star-btn {
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+  .star-btn:hover {
+    transform: scale(1.15);
+  }
+</style>
+</head>
+<body class="min-h-screen pb-24 md:pb-12 antialiased selection:bg-plum-200 selection:text-plum-900">
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-br from-[#17112d] via-[#39216b] to-[#5b32c4] text-white pt-6 pb-11 px-4 rounded-b-[2rem] shadow-lg shadow-plum-900/15">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-extrabold tracking-[0.25em] text-plum-200 uppercase">WELCOME TO</div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-0.5 flex items-center gap-2">
+          <span>FOODY SPOT</span>
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-saffron-400"></span>
+        </h1>
+        <p class="text-xs sm:text-sm text-plum-100/90 mt-1">Fresh bites &bull; Happy moments</p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Customer Name Pill -->
+        <button type="button" id="editCustomerBtn" title="Change customer name" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white px-3.5 py-2 rounded-full text-xs font-bold transition">
+          <span>👤</span>
+          <span id="headerCustomerName" class="max-w-[110px] truncate">Guest</span>
+          <span class="text-[10px] opacity-75">✎</span>
+        </button>
+
+        <!-- Owner Login Button -->
+        <button type="button" id="ownerLogin" class="inline-flex items-center gap-1.5 bg-saffron-400 hover:bg-saffron-500 active:scale-95 text-plum-900 px-4 py-2 rounded-full text-xs font-extrabold tracking-wide shadow-md transition">
+          <span>🔐</span>
+          <span>OWNER</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="max-w-5xl mx-auto px-3.5 sm:px-5">
+
+    <!-- OWNERS STRIP -->
+    <section aria-label="Stall Owners" class="grid grid-cols-3 gap-2 sm:gap-3.5 -mt-6 relative z-10">
+      <div class="bg-white border border-[#ece8f4] rounded-2xl p-3 sm:p-4 shadow-sm">
+        <span class="block text-[10px] font-extrabold uppercase tracking-wider text-plum-600">Owner 01</span>
+        <strong class="block text-xs sm:text-sm font-extrabold text-slate-900 mt-1 truncate">Shayan Imran</strong>
+      </div>
+      <div class="bg-white border border-[#ece8f4] rounded-2xl p-3 sm:p-4 shadow-sm">
+        <span class="block text-[10px] font-extrabold uppercase tracking-wider text-plum-600">Owner 02</span>
+        <strong class="block text-xs sm:text-sm font-extrabold text-slate-900 mt-1 truncate">Kifayat Ullah</strong>
+      </div>
+      <div class="bg-white border border-[#ece8f4] rounded-2xl p-3 sm:p-4 shadow-sm">
+        <span class="block text-[10px] font-extrabold uppercase tracking-wider text-plum-600">Owner 03</span>
+        <strong class="block text-xs sm:text-sm font-extrabold text-slate-900 mt-1 truncate">Ahmad Zahoor</strong>
+      </div>
+    </section>
+
+    <!-- MENU + CART GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+
+      <!-- LEFT: MENU & 5-SECOND CHALLENGE -->
+      <main class="lg:col-span-7 space-y-5">
+        <section class="bg-white border border-[#ece8f4] rounded-3xl p-4 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">Our Menu</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Choose your favourite and add it to the order</p>
+            </div>
+            <span class="text-[11px] font-extrabold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Fresh Stall</span>
+          </div>
+
+          <!-- Menu Grid -->
+          <div id="menu" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+          <!-- 5-Second Challenge -->
+          <div class="mt-6 bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 border border-amber-200/80 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-display text-base font-extrabold text-slate-900">&#9201; 5-Second Challenge</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Entry fee: <strong class="text-slate-900">Rs. 50</strong> &middot; Stop the timer at exactly <strong class="text-plum-700">5.00 seconds</strong> to win one free biryani plate.
+                </p>
+              </div>
+              <span class="text-xl shrink-0">🎯</span>
+            </div>
+
+            <div id="timer" class="font-display text-4xl sm:text-5xl font-extrabold text-center text-plum-800 my-3 tabular-nums tracking-tight">0.00</div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" id="start" class="py-2.5 px-3 rounded-xl bg-plum-600 hover:bg-plum-700 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">Start</button>
+              <button type="button" id="stop" class="py-2.5 px-3 rounded-xl bg-saffron-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">Stop</button>
+              <button type="button" id="reset" class="py-2.5 px-3 rounded-xl bg-white hover:bg-stone-50 active:scale-95 border border-stone-200 text-slate-700 text-xs font-extrabold transition">Reset</button>
+            </div>
+            <p id="result" class="mt-3 text-center text-xs font-extrabold text-plum-800 min-h-[18px]"></p>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT: CURRENT ORDER CART -->
+      <aside id="cartSection" class="lg:col-span-5">
+        <section class="bg-white border border-[#ece8f4] rounded-3xl p-4 sm:p-6 shadow-sm lg:sticky lg:top-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">Current Order</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Review items before confirmation</p>
+            </div>
+            <span id="cartItemCount" class="text-[11px] font-extrabold bg-plum-100 text-plum-700 px-3 py-1 rounded-full">0 items</span>
+          </div>
+
+          <div id="cart" class="divide-y divide-stone-100 max-h-[340px] overflow-y-auto pr-0.5"></div>
+
+          <div class="border-t border-dashed border-stone-200 mt-3 pt-3.5 flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-600">Total Amount</span>
+            <span id="total" class="font-display text-xl font-extrabold text-plum-800">Rs. 0</span>
+          </div>
+
+          <button type="button" id="checkout" class="mt-4 w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-plum-600 to-plum-700 hover:from-plum-700 hover:to-plum-800 active:scale-[0.99] text-white text-sm font-extrabold shadow-md shadow-plum-600/20 transition">
+            Confirm Order
+          </button>
+        </section>
+      </aside>
+    </div>
+
+    <!-- YOUR ACTIVE ORDERS (STAGE 1 & STAGE 2 ONLY) -->
+    <section class="bg-white border border-[#ece8f4] rounded-3xl p-4 sm:p-6 shadow-sm mt-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">Your Active Orders</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Keep your token number &bull; Completed orders auto-clear from here</p>
+        </div>
+        <span id="count" class="text-[11px] font-extrabold bg-plum-100 text-plum-700 px-3 py-1 rounded-full">0 ACTIVE</span>
+      </div>
+      <div id="orders" class="divide-y divide-stone-100"></div>
+    </section>
+
+    <!-- OWNER DASHBOARD (HIDDEN UNTIL PASSWORD 9292) -->
+    <section id="ownerPanel" class="hidden bg-white border-2 border-plum-300 rounded-3xl p-4 sm:p-6 shadow-lg mt-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-100">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-plum-600">Management Console</span>
+          <h2 class="font-display text-xl font-extrabold text-slate-900">Owner Dashboard</h2>
+          <p class="text-xs text-slate-500">Accept incoming orders, mark them complete, and view customer feedback</p>
+        </div>
+        <button type="button" id="ownerLogout" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold border border-rose-200 transition">
+          Log out
+        </button>
+      </div>
+
+      <!-- Live Summary Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-4">
+        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3">
+          <span class="text-[10px] font-bold uppercase text-slate-500">Total Orders</span>
+          <strong id="statTotal" class="block font-display text-xl font-extrabold text-slate-900 mt-0.5">0</strong>
+        </div>
+        <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3">
+          <span class="text-[10px] font-bold uppercase text-amber-700">Active / Pending</span>
+          <strong id="statActive" class="block font-display text-xl font-extrabold text-amber-800 mt-0.5">0</strong>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-3">
+          <span class="text-[10px] font-bold uppercase text-emerald-700">Completed</span>
+          <strong id="statCompleted" class="block font-display text-xl font-extrabold text-emerald-800 mt-0.5">0</strong>
+        </div>
+        <div class="bg-plum-50 border border-plum-200/80 rounded-2xl p-3">
+          <span class="text-[10px] font-bold uppercase text-plum-700">Revenue</span>
+          <strong id="statRevenue" class="block font-display text-xl font-extrabold text-plum-800 mt-0.5">Rs. 0</strong>
+        </div>
+      </div>
+
+      <!-- Active Owner Selector -->
+      <div class="mb-5">
+        <label for="dashboardOwner" class="block text-xs font-extrabold text-slate-700 mb-1.5">Logged-in Owner (Who is confirming?)</label>
+        <select id="dashboardOwner" class="w-full sm:max-w-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-plum-600">
+          <option value="Shayan Imran">Shayan Imran</option>
+          <option value="Kifayat Ullah">Kifayat Ullah</option>
+          <option value="Ahmad Zahoor">Ahmad Zahoor</option>
+        </select>
+      </div>
+
+      <!-- Incoming & Preparing Orders Queue -->
+      <div>
+        <h3 class="font-display text-sm font-extrabold text-slate-900 mb-2 flex items-center gap-2">
+          <span>🔥 Incoming &amp; Preparing Orders</span>
+        </h3>
+        <div id="incomingOrders" class="space-y-3"></div>
+      </div>
+
+      <!-- Completed & Cancelled Order History -->
+      <div class="mt-6 pt-5 border-t border-stone-100">
+        <h3 class="font-display text-sm font-extrabold text-slate-900 mb-2">📜 Order History (Completed &amp; Cancelled)</h3>
+        <div id="orderHistory" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Customer Ratings inside Dashboard -->
+      <div class="mt-6 pt-5 border-t border-stone-100">
+        <h3 class="font-display text-sm font-extrabold text-slate-900 mb-2">⭐ Customer Ratings &amp; Honest Feedback</h3>
+        <div id="ownerReviewsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- PUBLIC CUSTOMER REVIEWS SHOWCASE -->
+    <section class="bg-white border border-[#ece8f4] rounded-3xl p-4 sm:p-6 shadow-sm mt-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">Customer Reviews</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Honest feedback from FOODY SPOT guests</p>
+        </div>
+        <button type="button" id="openManualRateBtn" class="text-xs font-extrabold text-plum-700 bg-plum-50 hover:bg-plum-100 px-3.5 py-2 rounded-full transition">
+          &#9733; Rate FOODY SPOT
+        </button>
+      </div>
+      <div id="publicReviews" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 mt-7 pb-4">
+      FOODY SPOT &bull; Fresh Bites &bull; Order Management System
+    </footer>
+  </div>
+
+  <!-- STICKY MOBILE BOTTOM CART BAR -->
+  <div id="mobileCartBar" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-plum-900/95 backdrop-blur-md text-white px-4 py-3 border-t border-white/10 flex items-center justify-between gap-3 shadow-2xl">
+    <div>
+      <span id="mobileBarCount" class="block text-[11px] text-plum-200 font-semibold">0 items in cart</span>
+      <strong id="mobileBarTotal" class="font-display text-base font-extrabold text-saffron-400">Rs. 0</strong>
+    </div>
+    <button type="button" id="mobileViewCartBtn" class="px-4 py-2.5 rounded-xl bg-saffron-400 hover:bg-saffron-500 active:scale-95 text-plum-900 text-xs font-extrabold shadow transition">
+      View Cart &rarr;
+    </button>
+  </div>
+
+  <!-- MODAL 1: WELCOME MODAL -->
+  <div id="welcome" class="fixed inset-0 z-50 bg-plum-900/75 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-stone-100">
+      <div class="w-12 h-12 rounded-2xl bg-plum-100 text-plum-700 flex items-center justify-center text-2xl mb-3">🍽️</div>
+      <h2 class="font-display text-xl font-extrabold text-slate-900">Welcome to FOODY SPOT</h2>
+      <p class="text-xs text-slate-500 mt-1">Enter your name to start ordering fresh bites!</p>
+      <input type="text" id="customer" maxlength="40" placeholder="What's your name?" autocomplete="off"
+        class="w-full mt-4 px-4 py-3 rounded-2xl border border-stone-200 bg-stone-50 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-plum-600 focus:bg-white">
+      <button type="button" id="continue" class="mt-3 w-full py-3.5 px-4 rounded-2xl bg-plum-600 hover:bg-plum-700 active:scale-[0.99] text-white text-sm font-extrabold shadow-md shadow-plum-600/20 transition">
+        Continue to menu
+      </button>
+      <button type="button" id="skipWelcome" class="mt-2 w-full py-2 text-xs font-bold text-slate-400 hover:text-slate-600 transition">
+        Skip / Continue as Guest
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ORDER CONFIRMATION MODAL -->
+  <div id="confirm" class="fixed inset-0 z-50 bg-plum-900/75 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-stone-100">
+      <h2 class="font-display text-xl font-extrabold text-slate-900">Confirm this order?</h2>
+      <p class="text-xs text-slate-600 mt-1.5 leading-relaxed bg-amber-50 border border-amber-200/70 rounded-xl p-2.5" dir="auto">
+        اپنا آرڈر جمع کروائیں۔ مالک Owner Dashboard میں جا کر اسے Confirm یا Cancel کرے گا۔
+      </p>
+      <div id="confirmSummary" class="mt-3 space-y-1.5 text-xs text-slate-700 bg-stone-50 rounded-2xl p-3 max-h-40 overflow-y-auto"></div>
+      <p id="confirmTotal" class="mt-3 text-sm font-extrabold text-plum-800"></p>
+      <div class="mt-4 flex flex-col gap-2">
+        <button type="button" id="doConfirm" class="w-full py-3.5 px-4 rounded-2xl bg-plum-600 hover:bg-plum-700 active:scale-[0.99] text-white text-sm font-extrabold shadow-md transition">
+          Confirm Order
+        </button>
+        <button type="button" id="cancel" class="w-full py-2.5 px-4 rounded-2xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-xs font-extrabold transition">
+          Go back
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: OWNER PASSWORD MODAL -->
+  <div id="ownerPassword" class="fixed inset-0 z-50 bg-plum-900/75 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-stone-100">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-3">🔐</div>
+      <h2 class="font-display text-xl font-extrabold text-slate-900">Owner Login</h2>
+      <p class="text-xs text-slate-500 mt-1">Enter the owner password to view and manage orders.</p>
+      <input type="password" id="ownerPass" inputmode="numeric" placeholder="Enter password"
+        class="w-full mt-4 px-4 py-3 rounded-2xl border border-stone-200 bg-stone-50 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-plum-600">
+      <button type="button" id="ownerUnlock" class="mt-3 w-full py-3.5 px-4 rounded-2xl bg-plum-600 hover:bg-plum-700 active:scale-[0.99] text-white text-sm font-extrabold shadow-md transition">
+        Unlock Orders
+      </button>
+      <button type="button" id="ownerPassCancel" class="mt-2 w-full py-2.5 px-4 rounded-2xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-xs font-extrabold transition">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: RATE THE FOODY SPOT (5-STAR RATING & HONEST FEEDBACK) -->
+  <div id="rateModal" class="fixed inset-0 z-50 bg-plum-900/75 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-stone-100">
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Order Delivered!</span>
+        <span id="rateTokenLabel" class="text-xs font-extrabold text-plum-700"></span>
+      </div>
+      <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-2">Rate the FOODY SPOT</h2>
+      <p class="text-xs text-slate-500 mt-1">How was your food &amp; experience? Select stars and share your honest opinion.</p>
+
+      <!-- Interactive 5 Stars -->
+      <div id="starGroup" class="flex items-center justify-center gap-2 my-4" role="radiogroup" aria-label="Star rating">
+        <button type="button" data-star="1" class="star-btn text-4xl text-stone-300 focus:outline-none" aria-label="1 Star">&#9733;</button>
+        <button type="button" data-star="2" class="star-btn text-4xl text-stone-300 focus:outline-none" aria-label="2 Stars">&#9733;</button>
+        <button type="button" data-star="3" class="star-btn text-4xl text-stone-300 focus:outline-none" aria-label="3 Stars">&#9733;</button>
+        <button type="button" data-star="4" class="star-btn text-4xl text-stone-300 focus:outline-none" aria-label="4 Stars">&#9733;</button>
+        <button type="button" data-star="5" class="star-btn text-4xl text-stone-300 focus:outline-none" aria-label="5 Stars">&#9733;</button>
+      </div>
+      <div id="starCaption" class="text-center text-xs font-extrabold text-amber-600 -mt-2 mb-3">Tap a star to rate</div>
+
+      <!-- Honest Feedback Textarea -->
+      <label for="reviewText" class="block text-xs font-extrabold text-slate-700 mb-1">Your Honest Feedback</label>
+      <textarea id="reviewText" rows="3" maxlength="300" dir="auto"
+        placeholder="اپنی ایمانداری سے رائے لکھیں — اچھا ہو یا بُرا، ضرور بتائیں! (Write your honest feedback here...)"
+        class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-stone-50 text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-plum-600 focus:bg-white"></textarea>
+
+      <div class="mt-4 flex flex-col gap-2">
+        <button type="button" id="submitReviewBtn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-saffron-400 to-saffron-500 hover:opacity-95 active:scale-[0.99] text-plum-900 text-sm font-extrabold shadow-md transition">
+          Submit Review
+        </button>
+        <button type="button" id="laterReviewBtn" class="w-full py-2.5 px-4 rounded-2xl bg-stone-100 hover:bg-stone-200 text-slate-600 text-xs font-extrabold transition">
+          Later
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toastText" class="bg-plum-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-white/10 whitespace-nowrap"></div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'foody_spot_state_v3';
+
+  const menuData = [
+    {
+      name: 'Golgappe',
+      emoji: '🥣',
+      tag: 'Crispy & Tangy',
+      accent: 'from-amber-100 to-orange-100',
+      options: [
+        ['5 Pieces', 50],
+        ['10 Pieces', 100],
+        ['15 Pieces', 150],
+        ['20 Pieces', 200],
+        ['25 Pieces', 250]
+      ]
+    },
+    {
+      name: 'Cakes',
+      emoji: '🍰',
+      tag: 'Sweet Delight',
+      accent: 'from-rose-100 to-pink-100',
+      options: [
+        ['1 Piece', 50],
+        ['3 Pieces', 100],
+        ['5 Pieces', 150],
+        ['7 Pieces', 200],
+        ['9 Pieces', 250]
+      ]
+    },
+    {
+      name: 'Biryani',
+      emoji: '🍛',
+      tag: 'House Special',
+      accent: 'from-yellow-100 to-amber-100',
+      options: [
+        ['Regular Plate', 150],
+        ['Medium Plate', 200],
+        ['Large Plate', 250],
+        ['Special Plate', 300],
+        ['Premium Plate', 350]
+      ]
+    }
+  ];
+
+  // Application State
+  let cart = [];
+  let customerName = '';
+  let orders = [];
+  let reviews = [];
+  let counter = 1;
+
+  // Timer State
+  let clockStart = 0;
+  let raf = null;
+
+  // Rating Modal State
+  let selectedStars = 0;
+  let ratingTargetToken = null;
+  let toastTimer = null;
+
+  const $ = id => document.getElementById(id);
+
+  // --- UTILITIES ---
+  function money(n) {
+    return 'Rs. ' + n;
+  }
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+  }
+
+  function toast(msg) {
+    const el = $('toast');
+    const txt = $('toastText');
+    if (!el || !txt) return;
+    txt.textContent = msg;
+    el.classList.remove('opacity-0', 'translate-y-2');
+    el.classList.add('opacity-100', 'translate-y-0');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('opacity-100', 'translate-y-0');
+      el.classList.add('opacity-0', 'translate-y-2');
+    }, 2400);
+  }
+
+  function showModal(id) {
+    const el = $(id);
+    if (!el) return;
+    el.classList.remove('hidden');
+    el.classList.add('flex');
+  }
+
+  function hideModal(id) {
+    const el = $(id);
+    if (!el) return;
+    el.classList.add('hidden');
+    el.classList.remove('flex');
+  }
+
+  // --- SAFE STORAGE ---
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        customerName,
+        orders,
+        reviews,
+        counter
+      }));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        customerName = typeof parsed.customerName === 'string' ? parsed.customerName : '';
+        orders = Array.isArray(parsed.orders) ? parsed.orders : [];
+        reviews = Array.isArray(parsed.reviews) ? parsed.reviews : [];
+        counter = Number.isInteger(parsed.counter) && parsed.counter > 0 ? parsed.counter : 1;
+      }
+    } catch (e) {}
+  }
+
+  // --- CUSTOMER NAME & WELCOME MODAL ---
+  function updateCustomerLabels() {
+    const display = customerName || 'Guest';
+    if ($('headerCustomerName')) $('headerCustomerName').textContent = display;
+  }
+
+  function openWelcomeModal() {
+    if ($('customer')) $('customer').value = customerName || '';
+    showModal('welcome');
+    setTimeout(() => {
+      if ($('customer')) $('customer').focus();
+    }, 60);
+  }
+
+  function submitWelcomeName(e) {
+    if (e) e.preventDefault();
+    const input = $('customer');
+    const name = input ? input.value.trim() : '';
+    if (!name) {
+      toast('Please enter your name first');
+      if (input) input.focus();
+      return;
+    }
+    customerName = name;
+    saveState();
+    updateCustomerLabels();
+    hideModal('welcome');
+    toast('Welcome to FOODY SPOT, ' + customerName + '!');
+    checkPendingReviewPrompt();
+  }
+
+  function skipWelcomeModal() {
+    if (!customerName) {
+      customerName = 'Guest';
+      saveState();
+      updateCustomerLabels();
+    }
+    hideModal('welcome');
+    toast('Browsing as Guest');
+    checkPendingReviewPrompt();
+  }
+
+  // --- MENU & CART ---
+  function renderMenu() {
+    $('menu').innerHTML = menuData.map((m, i) => `
+      <article class="border border-stone-200/90 hover:border-plum-300 rounded-2xl p-4 bg-stone-50/50 hover:bg-white transition flex flex-col justify-between gap-3.5">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${m.accent} flex items-center justify-center text-3xl shrink-0">
+            ${m.emoji}
+          </div>
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-plum-700 bg-plum-100 px-2 py-0.5 rounded-full">
+              ${esc(m.tag)}
+            </span>
+            <h3 class="font-display text-base font-extrabold text-slate-900 mt-1">${esc(m.name)}</h3>
+            <p class="text-[11px] text-slate-500">Freshly prepared</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <select id="choice${i}" aria-label="Select option for ${esc(m.name)}" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-plum-600">
+            ${m.options.map((o, j) => `<option value="${j}">${esc(o[0])} &middot; Rs. ${o[1]}</option>`).join('')}
+          </select>
+          <button type="button" data-add-idx="${i}" class="add-item-btn w-full py-2.5 px-3.5 rounded-xl bg-plum-600 hover:bg-plum-700 active:scale-[0.98] text-white text-xs font-extrabold shadow-sm shadow-plum-600/20 transition">
+            + Add to order
+          </button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function addItem(i) {
+    const m = menuData[i];
+    if (!m) return;
+    const selectEl = $('choice' + i);
+    const optIdx = selectEl ? Number(selectEl.value) : 0;
+    const o = m.options[optIdx] || m.options[0];
+    const existing = cart.find(x => x.name === m.name && x.detail === o[0]);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({
+        name: m.name,
+        detail: o[0],
+        price: o[1],
+        emoji: m.emoji,
+        qty: 1
+      });
+    }
+    renderCart();
+    toast(`${m.name} (${o[0]}) added`);
+  }
+
+  function changeQty(idx, delta) {
+    if (!cart[idx]) return;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) {
+      cart.splice(idx, 1);
+    }
+    renderCart();
+  }
+
+  function removeItem(idx) {
+    cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function renderCart() {
+    const totalItems = cart.reduce((s, x) => s + x.qty, 0);
+    const totalPrice = cart.reduce((s, x) => s + x.price * x.qty, 0);
+
+    $('cartItemCount').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+    $('total').textContent = money(totalPrice);
+    $('mobileBarCount').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} in cart`;
+    $('mobileBarTotal').textContent = money(totalPrice);
+
+    if (!cart.length) {
+      $('cart').innerHTML = `
+        <div class="py-10 text-center">
+          <div class="text-3xl mb-2 opacity-60">🛒</div>
+          <p class="text-xs font-semibold text-slate-400">Your cart is empty. Pick something tasty from the menu!</p>
+        </div>
+      `;
+      return;
+    }
+
+    $('cart').innerHTML = cart.map((x, idx) => `
+      <div class="py-3 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-2xl shrink-0">
+          ${x.emoji}
+        </div>
+        <div class="min-w-0 flex-1">
+          <strong class="block text-xs sm:text-sm font-extrabold text-slate-900 truncate">${esc(x.name)}</strong>
+          <span class="block text-[11px] text-slate-500">${esc(x.detail)} &middot; ${money(x.price)} each</span>
+        </div>
+        <div class="flex items-center gap-1 bg-stone-100 rounded-xl p-1">
+          <button type="button" data-qty-idx="${idx}" data-delta="-1" class="qty-btn w-6 h-6 rounded-lg bg-white hover:bg-stone-50 text-slate-700 font-extrabold text-xs flex items-center justify-center">&minus;</button>
+          <span class="w-5 text-center text-xs font-extrabold text-slate-900">${x.qty}</span>
+          <button type="button" data-qty-idx="${idx}" data-delta="1" class="qty-btn w-6 h-6 rounded-lg bg-white hover:bg-stone-50 text-slate-700 font-extrabold text-xs flex items-center justify-center">+</button>
+        </div>
+        <div class="text-right min-w-[60px]">
+          <span class="block text-xs font-extrabold text-plum-700">${money(x.price * x.qty)}</span>
+          <button type="button" data-remove-idx="${idx}" class="remove-btn text-[10px] font-bold text-rose-500 hover:underline">Remove</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // --- 3-STAGE ORDER LIFECYCLE RENDERING ---
+  function renderOrders() {
+    // Only Stage 1 ('pending') and Stage 2 ('preparing') appear in customer's active menu list.
+    // Once 'completed' or 'cancelled', they disappear from here automatically.
+    const activeOrders = orders.filter(o => o.status === 'pending' || o.status === 'preparing');
+    $('count').textContent = `${activeOrders.length} ACTIVE`;
+
+    if (!activeOrders.length) {
+      $('orders').innerHTML = `
+        <div class="py-8 text-center text-xs font-semibold text-slate-400">
+          No active orders right now. Your confirmed orders will appear here until completed.
+        </div>
+      `;
+      return;
+    }
+
+    $('orders').innerHTML = activeOrders.map(o => {
+      const isPreparing = o.status === 'preparing';
+      const statusBadge = isPreparing
+        ? `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full" dir="auto">👨‍🍳 Accepted by ${esc(o.owner)} &mdash; ابھی بن رہا ہے (Preparing...)</span>`
+        : `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">&#9203; Order Pending &mdash; Waiting for Owner</span>`;
+
+      return `
+        <article class="py-4 flex items-start gap-3.5">
+          <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-100 to-rose-100 flex items-center justify-center text-2xl shrink-0">
+            ${o.items[0]?.emoji || '🧾'}
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <strong class="font-display text-sm font-extrabold text-slate-900">Token: ${esc(o.token)}</strong>
+              <span class="text-xs font-extrabold bg-plum-100 text-plum-800 px-2.5 py-0.5 rounded-full">${money(o.total)}</span>
+            </div>
+            <div>${statusBadge}</div>
+            <p class="text-xs text-slate-600"><strong>Customer:</strong> ${esc(o.customer)}</p>
+            <p class="text-xs text-slate-600">${o.items.map(x => esc(x.emoji + ' ' + x.name + ' (' + x.detail + ')')).join(' &bull; ')}</p>
+            <p class="text-[11px] text-slate-400">${esc(o.time)}</p>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderOwnerDashboard() {
+    const incoming = orders.filter(o => o.status === 'pending' || o.status === 'preparing');
+    const history = orders.filter(o => o.status === 'completed' || o.status === 'cancelled');
+    const completedOrders = orders.filter(o => o.status === 'completed');
+    const totalRevenue = completedOrders.reduce((s, o) => s + o.total, 0);
+
+    $('statTotal').textContent = orders.length;
+    $('statActive').textContent = incoming.length;
+    $('statCompleted').textContent = completedOrders.length;
+    $('statRevenue').textContent = money(totalRevenue);
+
+    // Active / Incoming Queue
+    if (!incoming.length) {
+      $('incomingOrders').innerHTML = `<div class="p-5 rounded-2xl bg-stone-50 text-center text-xs font-semibold text-slate-400">No incoming or preparing orders.</div>`;
+    } else {
+      $('incomingOrders').innerHTML = incoming.map(o => {
+        const isPreparing = o.status === 'preparing';
+        return `
+          <article class="border ${isPreparing ? 'border-emerald-200 bg-emerald-50/40' : 'border-amber-200 bg-amber-50/40'} rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="font-display text-sm font-extrabold text-slate-900">${esc(o.token)}</strong>
+                <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${isPreparing ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">
+                  ${isPreparing ? 'Preparing (' + esc(o.owner) + ')' : 'NEW PENDING'}
+                </span>
+                <span class="text-xs font-extrabold text-plum-800">${money(o.total)}</span>
+              </div>
+              <p class="text-xs text-slate-700"><strong>Customer:</strong> ${esc(o.customer)}</p>
+              <p class="text-xs text-slate-600">${o.items.map(x => esc(x.name + ' — ' + x.detail)).join(', ')}</p>
+              <p class="text-[11px] text-slate-400">${esc(o.time)}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              ${!isPreparing ? `
+                <button type="button" data-action="confirm" data-token="${esc(o.token)}" class="owner-order-btn px-3.5 py-2.5 rounded-xl bg-plum-600 hover:bg-plum-700 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">
+                  &#10003; Confirm (Accept)
+                </button>
+              ` : `
+                <button type="button" data-action="complete" data-token="${esc(o.token)}" class="owner-order-btn px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">
+                  🎉 Complete Order
+                </button>
+              `}
+              <button type="button" data-action="cancel" data-token="${esc(o.token)}" class="owner-order-btn px-3 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-extrabold transition">
+                &#10005; Cancel
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Order History
+    if (!history.length) {
+      $('orderHistory').innerHTML = `<div class="p-5 rounded-2xl bg-stone-50 text-center text-xs font-semibold text-slate-400">No completed or cancelled orders yet.</div>`;
+    } else {
+      $('orderHistory').innerHTML = history.map(o => {
+        const isDone = o.status === 'completed';
+        return `
+          <article class="border border-stone-200/80 rounded-2xl p-3.5 bg-stone-50/60 flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-2">
+                <strong class="text-xs font-extrabold text-slate-900">${esc(o.token)}</strong>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                  ${isDone ? '✓ Order Completed' : '✕ Cancelled Order'}
+                </span>
+                <span class="text-xs font-extrabold text-slate-700">${money(o.total)}</span>
+              </div>
+              <p class="text-[11px] text-slate-600">Customer: <strong>${esc(o.customer)}</strong> &bull; Handled by: <strong>${esc(o.owner)}</strong></p>
+              <p class="text-[11px] text-slate-500">${o.items.map(x => esc(x.name + ' (' + x.detail + ')')).join(', ')}</p>
+            </div>
+            <span class="text-[10px] text-slate-400">${esc(o.time)}</span>
+          </article>
+        `;
+      }).join('');
+    }
+  }
+
+  // Stage 1 -> Stage 2: Owner Accepts Order
+  function confirmAcceptOrder(token) {
+    const o = orders.find(x => x.token === token);
+    if (!o || o.status !== 'pending') return;
+    o.status = 'preparing';
+    o.owner = $('dashboardOwner').value;
+    saveState();
+    renderOrders();
+    renderOwnerDashboard();
+    toast(`Order ${token} accepted — Now preparing!`);
+  }
+
+  // Stage 2 -> Stage 3: Owner Completes Order -> Removes from customer menu & opens Rating Modal
+  function completeOrder(token) {
+    const o = orders.find(x => x.token === token);
+    if (!o || (o.status !== 'preparing' && o.status !== 'pending')) return;
+    o.status = 'completed';
+    if (!o.owner || o.owner === 'Pending') {
+      o.owner = $('dashboardOwner').value;
+    }
+    saveState();
+    renderOrders();
+    renderOwnerDashboard();
+    toast(`✓ Order ${token} Completed!`);
+    openRateModal(o.token);
+  }
+
+  function cancelOrder(token) {
+    const o = orders.find(x => x.token === token);
+    if (!o || o.status === 'completed' || o.status === 'cancelled') return;
+    o.status = 'cancelled';
+    o.owner = $('dashboardOwner').value;
+    saveState();
+    renderOrders();
+    renderOwnerDashboard();
+    toast(`Order ${token} cancelled`);
+  }
+
+  // --- 5-STAR RATING & HONEST FEEDBACK SYSTEM ---
+  const starLabels = [
+    'Tap a star to rate',
+    '1 Star — Poor (بہت خراب)',
+    '2 Stars — Fair (ٹھیک ٹھاک)',
+    '3 Stars — Good (اچھا)',
+    '4 Stars — Very Good (بہت اچھا)',
+    '5 Stars — Excellent! (زبردست!)'
+  ];
+
+  function updateStarUI(count) {
+    selectedStars = count;
+    const buttons = document.querySelectorAll('#starGroup .star-btn');
+    buttons.forEach(btn => {
+      const val = Number(btn.getAttribute('data-star'));
+      if (val <= count) {
+        btn.classList.remove('text-stone-300');
+        btn.classList.add('text-amber-400');
+      } else {
+        btn.classList.remove('text-amber-400');
+        btn.classList.add('text-stone-300');
+      }
+    });
+    $('starCaption').textContent = starLabels[count] || starLabels[0];
+  }
+
+  function openRateModal(token) {
+    ratingTargetToken = token || null;
+    $('rateTokenLabel').textContent = token ? `Token: ${token}` : 'Guest Feedback';
+    $('reviewText').value = '';
+    updateStarUI(0);
+    showModal('rateModal');
+  }
+
+  function checkPendingReviewPrompt() {
+    // Automatically prompt customer if they have a completed order that hasn't been reviewed or dismissed yet
+    const unrated = orders.find(o => o.status === 'completed' && !o.reviewed && !o.reviewSkipped);
+    if (unrated) {
+      openRateModal(unrated.token);
+    }
+  }
+
+  function submitReview() {
+    if (selectedStars < 1) {
+      toast('Please select at least 1 star');
+      return;
+    }
+    const comment = $('reviewText').value.trim() || 'No written comment.';
+    const targetOrder = ratingTargetToken ? orders.find(x => x.token === ratingTargetToken) : null;
+    if (targetOrder) {
+      targetOrder.reviewed = true;
+    }
+
+    reviews.unshift({
+      id: Date.now(),
+      token: ratingTargetToken || 'DIRECT',
+      customer: targetOrder ? targetOrder.customer : (customerName || 'Guest'),
+      stars: selectedStars,
+      comment,
+      time: new Date().toLocaleString()
+    });
+
+    saveState();
+    renderReviews();
+    hideModal('rateModal');
+    toast('Thank you for rating FOODY SPOT! ⭐');
+  }
+
+  function skipReview() {
+    if (ratingTargetToken) {
+      const targetOrder = orders.find(x => x.token === ratingTargetToken);
+      if (targetOrder) {
+        targetOrder.reviewSkipped = true;
+        saveState();
+      }
+    }
+    hideModal('rateModal');
+  }
+
+  function renderReviews() {
+    const publicBox = $('publicReviews');
+    const ownerBox = $('ownerReviewsList');
+
+    if (!reviews.length) {
+      const emptyHTML = `<div class="col-span-full p-5 rounded-2xl bg-stone-50 text-center text-xs font-semibold text-slate-400">No reviews yet. Complete an order to leave the first rating!</div>`;
+      if (publicBox) publicBox.innerHTML = emptyHTML;
+      if (ownerBox) ownerBox.innerHTML = emptyHTML;
+      return;
+    }
+
+    const cardsHTML = reviews.map(r => {
+      const starsStr = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+      return `
+        <article class="border border-stone-200/80 rounded-2xl p-3.5 bg-stone-50/60 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-xs font-extrabold text-slate-900">${esc(r.customer)}</strong>
+            <span class="text-sm font-bold text-amber-500 tracking-tight">${starsStr}</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed" dir="auto">${esc(r.comment)}</p>
+          <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1">
+            <span>Token: ${esc(r.token)}</span>
+            <span>${esc(r.time)}</span>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    if (publicBox) publicBox.innerHTML = cardsHTML;
+    if (ownerBox) ownerBox.innerHTML = cardsHTML;
+  }
+
+  // --- WEB AUDIO CHIME ---
+  function playOrderSound() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      [660, 880, 1040].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        osc.type = 'sine';
+        const start = ctx.currentTime + idx * 0.12;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.14, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.18);
+      });
+      setTimeout(() => {
+        if (ctx.state !== 'closed') ctx.close();
+      }, 750);
+    } catch (e) {}
+  }
+
+  // --- EVENT LISTENERS ---
+  // Welcome Modal
+  $('continue').addEventListener('click', submitWelcomeName);
+  $('skipWelcome').addEventListener('click', skipWelcomeModal);
+  $('customer').addEventListener('keydown', e => {
+    if (e.key === 'Enter') submitWelcomeName(e);
+  });
+  $('editCustomerBtn').addEventListener('click', openWelcomeModal);
+
+  // Menu & Cart Delegation
+  $('menu').addEventListener('click', e => {
+    const btn = e.target.closest('.add-item-btn');
+    if (btn) addItem(Number(btn.getAttribute('data-add-idx')));
+  });
+
+  $('cart').addEventListener('click', e => {
+    const qtyBtn = e.target.closest('.qty-btn');
+    if (qtyBtn) {
+      changeQty(Number(qtyBtn.getAttribute('data-qty-idx')), Number(qtyBtn.getAttribute('data-delta')));
+      return;
+    }
+    const remBtn = e.target.closest('.remove-btn');
+    if (remBtn) {
+      removeItem(Number(remBtn.getAttribute('data-remove-idx')));
+    }
+  });
+
+  $('mobileViewCartBtn').addEventListener('click', () => {
+    $('cartSection').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Checkout & Order Confirmation
+  $('checkout').addEventListener('click', () => {
+    if (!customerName) {
+      openWelcomeModal();
+      return;
+    }
+    if (!cart.length) {
+      toast('Please add an item to your cart first');
+      return;
+    }
+    const totalPrice = cart.reduce((s, x) => s + x.price * x.qty, 0);
+    $('confirmSummary').innerHTML = cart.map(x => `
+      <div class="flex justify-between items-center">
+        <span>${x.emoji} <strong>${esc(x.name)}</strong> (${esc(x.detail)}) &times; ${x.qty}</span>
+        <span class="font-bold text-slate-900">${money(x.price * x.qty)}</span>
+      </div>
+    `).join('');
+    $('confirmTotal').textContent = `Customer: ${customerName} · Total: ${money(totalPrice)}`;
+    showModal('confirm');
+  });
+
+  $('cancel').addEventListener('click', () => hideModal('confirm'));
+
+  $('doConfirm').addEventListener('click', () => {
+    if (!cart.length) return;
+    const token = 'FS-' + String(counter++).padStart(4, '0');
+    const expandedItems = [];
+    cart.forEach(x => {
+      for (let k = 0; k < x.qty; k++) {
+        expandedItems.push({
+          name: x.name,
+          detail: x.detail,
+          price: x.price,
+          emoji: x.emoji
+        });
+      }
+    });
+
+    const order = {
+      token,
+      customer: customerName || 'Guest',
+      owner: 'Pending',
+      items: expandedItems,
+      total: cart.reduce((s, x) => s + x.price * x.qty, 0),
+      time: new Date().toLocaleString(),
+      status: 'pending',
+      reviewed: false,
+      reviewSkipped: false
+    };
+
+    orders.unshift(order);
+    cart = [];
+    saveState();
+    renderCart();
+    renderOrders();
+    renderOwnerDashboard();
+    hideModal('confirm');
+    playOrderSound();
+    toast('Order submitted · Token ' + token);
+  });
+
+  // Owner Dashboard Login & Actions
+  $('ownerLogin').addEventListener('click', () => {
+    $('ownerPass').value = '';
+    showModal('ownerPassword');
+    setTimeout(() => $('ownerPass').focus(), 60);
+  });
+
+  $('ownerPassCancel').addEventListener('click', () => hideModal('ownerPassword'));
+
+  function unlockOwnerDashboard() {
+    if ($('ownerPass').value === '9292') {
+      hideModal('ownerPassword');
+      $('ownerPanel').classList.remove('hidden');
+      renderOwnerDashboard();
+      renderReviews();
+      $('ownerPanel').scrollIntoView({ behavior: 'smooth' });
+      toast('Owner access granted');
+    } else {
+      toast('Incorrect password');
+      $('ownerPass').focus();
+    }
+  }
+
+  $('ownerUnlock').addEventListener('click', unlockOwnerDashboard);
+  $('ownerPass').addEventListener('keydown', e => {
+    if (e.key === 'Enter') unlockOwnerDashboard();
+  });
+
+  $('ownerLogout').addEventListener('click', () => {
+    $('ownerPanel').classList.add('hidden');
+    toast('Owner logged out');
+  });
+
+  $('incomingOrders').addEventListener('click', e => {
+    const btn = e.target.closest('.owner-order-btn');
+    if (!btn) return;
+    const action = btn.getAttribute('data-action');
+    const token = btn.getAttribute('data-token');
+    if (action === 'confirm') confirmAcceptOrder(token);
+    else if (action === 'complete') completeOrder(token);
+    else if (action === 'cancel') cancelOrder(token);
+  });
+
+  // Rating Modal Events
+  $('starGroup').addEventListener('click', e => {
+    const btn = e.target.closest('.star-btn');
+    if (btn) updateStarUI(Number(btn.getAttribute('data-star')));
+  });
+  $('submitReviewBtn').addEventListener('click', submitReview);
+  $('laterReviewBtn').addEventListener('click', skipReview);
+  $('openManualRateBtn').addEventListener('click', () => openRateModal(null));
+
+  // 5-Second Challenge Stopwatch
+  $('start').addEventListener('click', () => {
+    if (raf) return;
+    clockStart = performance.now();
+    $('result').textContent = '';
+    function tick() {
+      const t = (performance.now() - clockStart) / 1000;
+      $('timer').textContent = t.toFixed(2);
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+  });
+
+  $('stop').addEventListener('click', () => {
+    if (!raf) return;
+    cancelAnimationFrame(raf);
+    raf = null;
+    const t = (performance.now() - clockStart) / 1000;
+    $('timer').textContent = t.toFixed(2);
+    if (Math.abs(t - 5.0) <= 0.05) {
+      $('result').textContent = '🎉 You won! Show this screen to the stall owner for a FREE Biryani plate!';
+    } else {
+      $('result').textContent = `Stopped at ${t.toFixed(2)}s — Nice try! Try again.`;
+    }
+  });
+
+  $('reset').addEventListener('click', () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+    $('timer').textContent = '0.00';
+    $('result').textContent = '';
+  });
+
+  // --- INITIALIZE APP ---
+  loadState();
+  updateCustomerLabels();
+  renderMenu();
+  renderCart();
+  renderOrders();
+  renderOwnerDashboard();
+  renderReviews();
+
+  if (!customerName) {
+    openWelcomeModal();
+  } else {
+    checkPendingReviewPrompt();
+  }
+})();
+</script>
+</body>
+</html>
